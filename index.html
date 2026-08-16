@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Theaters — Aug to Nov 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0E24;
+    --ink-2:#131737;
+    --ink-3:#1A1F45;
+    --edge:#2B3167;
+    --amber:#F2B33D;
+    --cyan:#6FD8E8;
+    --paper:#EAE8F4;
+    --muted:#8A8FBC;
+    --serif:'Instrument Serif',Georgia,serif;
+    --sans:'Instrument Sans',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+
+  /* ---------- marquee header ---------- */
+  header{
+    padding:56px 24px 28px;
+    max-width:1080px;margin:0 auto;
+    border-bottom:1px solid var(--edge);
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--amber);margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(40px,8vw,76px);line-height:.96;
+    margin:0 0 16px;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--cyan)}
+  .sub{color:var(--muted);max-width:56ch;margin:0}
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:40;
+    background:rgba(11,14,36,.93);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--edge);
+  }
+  .controls-inner{
+    max-width:1080px;margin:0 auto;padding:14px 24px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  }
+  input[type=text],input[type=password]{
+    background:var(--ink-2);border:1px solid var(--edge);
+    color:var(--paper);font-family:var(--sans);font-size:14px;
+    padding:9px 12px;border-radius:2px;min-width:180px;flex:1 1 200px;
+  }
+  input::placeholder{color:var(--muted)}
+  input:focus-visible,button:focus-visible,a:focus-visible{
+    outline:2px solid var(--cyan);outline-offset:2px;
+  }
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;padding:8px 12px;border-radius:2px;
+    background:transparent;border:1px solid var(--edge);
+    color:var(--muted);cursor:pointer;transition:.15s;
+  }
+  .chip:hover{color:var(--paper);border-color:var(--muted)}
+  .chip[aria-pressed=true]{
+    background:var(--amber);border-color:var(--amber);color:var(--ink);
+  }
+  .keyrow{
+    max-width:1080px;margin:0 auto;padding:0 24px 14px;
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  }
+  .keyrow small{color:var(--muted);font-size:12px;flex:1 1 260px}
+  .keyrow small a{color:var(--cyan)}
+  .btn{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;padding:9px 14px;border-radius:2px;
+    background:var(--cyan);border:1px solid var(--cyan);
+    color:var(--ink);cursor:pointer;font-weight:600;
+  }
+  .btn.ghost{background:transparent;color:var(--muted);border-color:var(--edge)}
+  .btn.ghost:hover{color:var(--paper);border-color:var(--muted)}
+  .remember{
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap;
+    display:flex;align-items:center;gap:7px;cursor:pointer;
+  }
+  .remember:hover{color:var(--paper)}
+  .remember input{accent-color:var(--cyan);width:14px;height:14px;cursor:pointer}
+
+  /* ---------- listing ---------- */
+  main{max-width:1080px;margin:0 auto;padding:0 24px 120px}
+  .month{
+    position:sticky;top:59px;z-index:20;
+    display:flex;align-items:baseline;gap:14px;
+    padding:30px 0 10px;margin-top:18px;
+    background:linear-gradient(to bottom,var(--ink) 72%,transparent);
+  }
+  .month h2{
+    font-family:var(--serif);font-weight:400;font-size:30px;margin:0;
+  }
+  .month span{
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    letter-spacing:.1em;text-transform:uppercase;
+  }
+
+  .row{
+    display:grid;
+    grid-template-columns:104px 60px 1fr auto;
+    gap:18px;align-items:start;
+    padding:18px 8px;
+    border-bottom:1px solid rgba(43,49,103,.55);
+    transition:background .12s;
+  }
+  .row:hover{background:var(--ink-2)}
+  .row:hover .title{color:var(--amber)}
+  .body{min-width:0}
+  .castline{
+    font-family:var(--mono);font-size:11px;color:var(--cyan);
+    letter-spacing:.04em;margin:0;
+  }
+  .castline:empty{display:none}
+  .synopsis{
+    margin:7px 0 0;font-size:13.5px;line-height:1.55;color:#B9B7D4;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+    overflow:hidden;max-width:62ch;
+  }
+  .synopsis:empty{display:none}
+  .synopsis.faint{color:var(--muted);font-style:italic}
+  .right{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:none}
+  .links{display:flex;gap:4px}
+  .links a{
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+    text-transform:uppercase;text-decoration:none;color:var(--muted);
+    border:1px solid var(--edge);border-radius:2px;padding:3px 6px;
+    transition:.12s;
+  }
+  .links a:hover{color:var(--ink);background:var(--cyan);border-color:var(--cyan)}
+
+  .poster{
+    width:104px;height:156px;border-radius:2px;
+    background:var(--ink-3);border:1px solid var(--edge);
+    object-fit:cover;display:block;
+    font-family:var(--serif);font-size:20px;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;flex:none;
+  }
+  img.poster{display:block}
+
+  .date{
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    letter-spacing:.06em;text-align:right;
+    border-right:1px solid var(--edge);padding-right:16px;
+    align-self:stretch;display:flex;flex-direction:column;
+    justify-content:flex-start;gap:2px;padding-top:3px;
+  }
+  .date b{font-size:19px;color:var(--paper);font-weight:600;letter-spacing:0}
+
+  a.title{
+    font-family:var(--serif);font-size:22px;line-height:1.18;
+    display:block;margin:0 0 3px;transition:color .12s;
+    text-decoration:none;
+  }
+  a.title:hover{color:var(--amber)}
+  .meta{
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    letter-spacing:.05em;
+  }
+
+  .tags{display:flex;gap:5px;align-items:center;flex:none}
+  .tag{
+    font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.1em;padding:4px 7px;border-radius:2px;
+    border:1px solid;white-space:nowrap;
+  }
+  .t-W{color:var(--amber);border-color:rgba(242,179,61,.45)}
+  .t-L{color:var(--cyan);border-color:rgba(111,216,232,.4)}
+  .t-R{color:var(--muted);border-color:var(--edge)}
+  .t-S{color:#9BE8B0;border-color:rgba(155,232,176,.42)}
+  .t-IMAX{color:var(--paper);border-color:var(--paper)}
+
+  /* ---------- hover card ---------- */
+  #card{
+    position:fixed;z-index:80;width:320px;pointer-events:none;
+    background:var(--ink-2);border:1px solid var(--edge);
+    border-radius:3px;padding:16px;
+    box-shadow:0 18px 44px rgba(0,0,0,.6);
+    opacity:0;transform:translateY(6px);transition:opacity .13s,transform .13s;
+  }
+  #card.on{opacity:1;transform:translateY(0)}
+  #card h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 6px}
+  #card .cast{
+    font-family:var(--mono);font-size:11px;color:var(--cyan);
+    letter-spacing:.04em;margin:0 0 9px;
+  }
+  #card p{margin:0;font-size:13.5px;color:#C6C4DE;line-height:1.55}
+  #card .hint{color:var(--muted);font-size:12px;font-family:var(--mono)}
+
+  .empty{padding:60px 8px;color:var(--muted);text-align:center;font-family:var(--mono);font-size:13px}
+  footer{
+    max-width:1080px;margin:0 auto;padding:0 24px 80px;
+    color:var(--muted);font-size:12.5px;line-height:1.7;
+  }
+  footer a{color:var(--cyan)}
+
+  @media (max-width:640px){
+    .row{grid-template-columns:84px 1fr;gap:14px;padding:16px 4px;row-gap:8px}
+    .poster{width:84px;height:126px}
+    .body{grid-column:2}
+    .synopsis{-webkit-line-clamp:4}
+    .date{
+      grid-column:2;border:0;padding:0;text-align:left;
+      flex-direction:row;align-items:baseline;gap:6px;order:-1;
+    }
+    .date b{font-size:13px}
+    .right{grid-column:2;align-items:flex-start;flex-direction:row;gap:8px;flex-wrap:wrap}
+    .month{top:107px}
+    #card{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Domestic release calendar &middot; <span id="range">rolling three-month window</span></p>
+  <h1>In theaters,<br><em>the next</em> three months</h1>
+  <p class="sub">Every scheduled North American theatrical release from today forward, wide and limited, plus re-releases and event screenings. Posters and plot summaries load themselves. Hover a row to read the whole write-up, or click a title for its full article.</p>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <input type="text" id="q" placeholder="Search title or distributor" aria-label="Search titles">
+    <div class="chips" role="group" aria-label="Filter by release type">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="W" aria-pressed="false">Wide</button>
+      <button class="chip" data-f="L" aria-pressed="false">Limited</button>
+      <button class="chip" data-f="R" aria-pressed="false">Re-release</button>
+      <button class="chip" data-f="IMAX" aria-pressed="false">IMAX</button>
+    </div>
+  </div>
+  <div class="keyrow">
+    <input type="password" id="key" placeholder="Optional: TMDB API key" aria-label="TMDB API key">
+    <button class="btn" id="load">Fill the gaps</button>
+    <label class="remember"><input type="checkbox" id="remember"> Remember on this device</label>
+    <button class="btn ghost" id="forget" hidden>Forget key</button>
+    <small>Posters and write-ups load automatically from Wikipedia. A free <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">TMDB key</a> adds billed cast, fills in titles Wikipedia hasn't covered, and keeps the three-month window stocked once the built-in schedule ages out. Checking the box stores the key in this browser only &mdash; it never reaches the deployed page or anyone else.</small>
+  </div>
+</div>
+
+<main id="list"></main>
+
+<div id="card" role="tooltip" aria-hidden="true"></div>
+
+<footer>
+  <p><strong>Reading the list.</strong> WIDE means a nationwide opening. LIMITED usually starts in LA and New York and reaches Houston one to three weeks later, if at all. RE&middot;REL covers anniversary runs, Fathom events, and Ghibli Fest.</p>
+  <p>The window starts at today's date and runs three months forward. The built-in schedule was compiled from The Numbers and covers August through November 2026; once the window moves past that, add a TMDB key to keep the listing populated from live data. SCHEDULED rows come from TMDB and carry no wide-or-limited claim, since that detail isn't in the feed.</p>
+</footer>
+
+<script>
+/* ---- data: date, title, distributor, type, IMAX, search year ---- */
+const D = [
+["Aug 16","La La Land","Lionsgate","R",0,2016],
+["Aug 16","Point Break","Fathom","R",0,1991],
+["Aug 17","Your Letter","Crunchyroll","R",0,2025],
+["Aug 18","The Texas Chainsaw Massacre","Fathom","R",0,1974],
+["Aug 21","Insidious: Out of the Further","Sony","W",0,2026],
+["Aug 21","Mutiny","Lionsgate","W",0,2026],
+["Aug 21","It Ends","Neon","W",0,2026],
+["Aug 21","Hot Spot","Focus Features","W",0,2026],
+["Aug 21","Spa Weekend","Black Bear","W",0,2026],
+["Aug 21","Tony","A24","W",0,2026],
+["Aug 21","Blood Shine","Dark Sky Films","L",0,2026],
+["Aug 21","The Magic Faraway Tree","Vertical","L",0,2025],
+["Aug 21","The Marching Band","Greenwich","L",0,2024],
+["Aug 21","Never Stop Chasing","Abramorama","L",0,2026],
+["Aug 21","Nine Black Cats","Indie Rights","L",0,2026],
+["Aug 21","Paper Flowers","AV Entertainment","L",0,2026],
+["Aug 21","To Use a Mountain","Grasshopper Film","L",0,2026],
+["Aug 22","Castle in the Sky","Fathom / Ghibli Fest","R",0,1986],
+["Aug 23","40 Years of F**kin Up","Iconic Releasing","R",0,2026],
+["Aug 25","American Martyr: The Stanley Rother Story","Fathom","L",0,2026],
+["Aug 26","Ghost: 2 Big to Rig","Trafalgar","W",1,2026],
+["Aug 28","Coyote vs. Acme","Ketchup Entertainment","W",0,2026],
+["Aug 28","The Dog Stars","20th Century Studios","W",1,2026],
+["Aug 28","Finding Emily","Focus Features","W",0,2026],
+["Aug 28","Buddy","Roadside Attractions","W",0,2026],
+["Aug 28","Idiots","IFC Films","W",0,2026],
+["Aug 28","Terminator 2: Judgment Day","Fathom","R",0,1991],
+["Aug 28","Colony","Well Go USA","L",0,2026],
+["Aug 28","Legend of the White Dragon","Well Go USA","L",0,2026],
+["Aug 28","Filipiñana","Kino Lorber","L",0,2026],
+["Aug 28","The Sun Never Sets","IFC Films","L",0,2026],
+["Aug 28","Spider Island","VRC","L",0,2026],
+["Aug 28","Rise of the Footsoldier: Retribution","—","L",0,2026],
+["Aug 28","The Cycle of Love","Variance Films","L",0,2026],
+["Aug 28","Hanging by a Wire","Abramorama","L",0,2026],
+["Aug 28","Beyond Belief","Iconic Releasing","L",0,2026],
+["Aug 28","Butthole Surfers: The Hole Truth and Nothing Butt","Alamo Drafthouse","L",0,2026],
+["Aug 30","The Last Blossom","GKIDS","R",0,2025],
+["Aug TBD","4 Kids Walk Into a Bank","Amazon MGM","W",0,2026],
+
+["Sep 2","Fall 2: Deadpoint","Lionsgate","W",0,2026],
+["Sep 2","Katy Perry: The Lifetimes Tour — Live From Paris","Trafalgar","W",1,2026],
+["Sep 4","By Any Means","Paramount","W",0,2026],
+["Sep 4","Onslaught","A24","W",0,2026],
+["Sep 4","Cocoon: One Summer of Girlhood","GKIDS","W",0,2025],
+["Sep 4","Tom and Jerry: Forbidden Compass","Viva Pictures","W",0,2025],
+["Sep 4","American Summer","Blue Harbor","L",0,2026],
+["Sep 4","Barbara Forever","Strand Releasing","L",0,2026],
+["Sep 4","Chronovisor","Grasshopper Film","L",0,2026],
+["Sep 4","Dear You","Well Go USA","L",0,2026],
+["Sep 4","La Última Oportunidad","Seismic Releasing","L",0,2026],
+["Sep 9","Mystery Science Theater 3000: The Movie","Fathom","R",0,1996],
+["Sep 10","The Passion of the Christ","Fathom","R",0,2004],
+["Sep 11","Practical Magic 2","Warner Bros.","W",0,2026],
+["Sep 11","Oasis: Don't Look Back in Anger","Walt Disney","W",0,2026],
+["Sep 11","The Uprising","Focus Features","W",0,2026],
+["Sep 11","Runner","Angel Studios","W",0,2026],
+["Sep 11","The Fix","Briarcliff","W",0,2026],
+["Sep 11","Black Zombie","Kino Lorber","L",0,2026],
+["Sep 11","Gator Face","Epic Pictures","L",0,2026],
+["Sep 11","If I Go Will They Miss Me","Rich Spirit","L",0,2026],
+["Sep 11","On A String","Joke Zero","L",0,2026],
+["Sep 15","James McNeill Whistler","Seventh Art","R",0,2026],
+["Sep 17","The Transformers: The Movie","Fathom","R",0,1986],
+["Sep 17","Knife: The Attempted Murder of Salman Rushdie","Abramorama","L",0,2026],
+["Sep 18","Resident Evil","Sony","W",1,2026],
+["Sep 18","Shaun the Sheep: The Beast of Mossy Bottom","GKIDS","W",0,2026],
+["Sep 18","Bad Apples","Republic Pictures","W",0,2026],
+["Sep 18","The Weight","Vertical","W",0,2026],
+["Sep 18","Daniel and the Fiery Furnace","EKKL","W",0,2026],
+["Sep 18","April X","Rialto Pictures","L",0,2026],
+["Sep 18","The History of Concrete","Magnolia","L",0,2026],
+["Sep 18","Master and Margarita","—","L",0,2024],
+["Sep 18","The Musical","Blue Harbor","L",0,2026],
+["Sep 18","The Oldest Person in the World","Assembly","L",0,2026],
+["Sep 18","Sunny Dancer","Quiver","L",0,2026],
+["Sep 18","Without Blood","Brainstorm Media","L",0,2024],
+["Sep 22","Bedford Park","Sony Pictures Classics","L",0,2026],
+["Sep 25","Avengers: Endgame","Walt Disney","R",0,2019],
+["Sep 25","Forgotten Island","Universal / DreamWorks","W",0,2026],
+["Sep 25","Heart of the Beast","Paramount","W",0,2026],
+["Sep 25","Victorian Psycho","Bleecker Street","W",0,2026],
+["Sep 25","Charlie Harper","Row K","W",0,2026],
+["Sep 25","The Stunt Driver","IFC Films","W",0,2026],
+["Sep 25","Deep in the Heart 2: A Texas Rivers Story","Fin and Fur Films","L",0,2026],
+["Sep 25","Ha-Chan, Shake Your Booty!","Sony Pictures Classics","L",0,2026],
+["Sep 25","The Incomer","Sumerian","L",0,2026],
+["Sep 25","Never After Dark","Magnolia","L",0,2026],
+["Sep 25","The Scout","Greenwich","L",0,2026],
+["Sep 25","Your Mother, Your Mother, Your Mother","Amazon MGM","L",0,2026],
+["Sep 26","Princess Mononoke","Fathom / Ghibli Fest","R",0,1997],
+["Sep 30","Linkin Park: Unshatter","CJ4DPlex","L",0,2026],
+["Sep TBD","Primetime","A24","W",0,2026],
+["Sep TBD","Sara Bareilles: Good Grief","—","L",0,2026],
+
+["Oct 1","Rolling Loud","Ketchup Entertainment","W",0,2026],
+["Oct 2","Digger","Warner Bros.","W",1,2026],
+["Oct 2","Verity","Amazon MGM","W",0,2026],
+["Oct 2","Beware Boiúna","—","L",0,2026],
+["Oct 2","The Influencer Project","Hades Films","L",0,2026],
+["Oct 4","Adore Him: He Is Here","Fathom","W",0,2026],
+["Oct 4","Ninja Scroll","Iconic Releasing","R",0,1993],
+["Oct 7","Le Monde à l'envers","Cinema Public Films","L",0,2026],
+["Oct 9","The Social Reckoning","Sony","W",0,2026],
+["Oct 9","Other Mommy","Universal","W",0,2026],
+["Oct 9","Angel and the Badman","Angel Studios","W",0,2026],
+["Oct 9","Pan's Labyrinth","Fathom","R",0,2006],
+["Oct 9","Double Trouble","Seismic Releasing","L",0,2026],
+["Oct 9","Fjord","Neon","L",0,2026],
+["Oct 9","She Saw Us","—","L",0,2026],
+["Oct 9","Tenzing","Apple Original Films","L",0,2026],
+["Oct 9","Winter of the Crow","Cohen Media","L",0,2026],
+["Oct 10","Gone with the Wind","Fathom","R",0,1939],
+["Oct 15","Time","ShutterSTOCK Liner","L",0,2026],
+["Oct 16","Street Fighter","Paramount","W",1,2026],
+["Oct 16","Whalefall","20th Century Studios","W",0,2026],
+["Oct 16","Sense and Sensibility","Focus Features","W",0,2026],
+["Oct 16","Crawlers","Roadside Attractions","W",0,2026],
+["Oct 16","Flywheel: Ignition of the Soul","Sony","W",0,2026],
+["Oct 16","California Schemin'","Magenta Light","W",0,2026],
+["Oct 16","Trust Me, I'm a Doctor","Briarcliff","W",0,2026],
+["Oct 16","La bola negra","Netflix","L",0,2026],
+["Oct 16","Elon Musk Unveiled: The Tesla Experiment","Bleecker Street","L",0,2026],
+["Oct 16","Musk","Bleecker Street","L",0,2026],
+["Oct 16","Once Upon a Time in Harlem","Neon","L",0,2026],
+["Oct 17","A Body in the Woods","—","L",0,2026],
+["Oct 17","Spirited Away","Fathom / Ghibli Fest","R",0,2001],
+["Oct 23","Clayface","Warner Bros. / DC","W",0,2026],
+["Oct 23","Klara and the Sun","Sony","W",0,2026],
+["Oct 23","A Talent for Murder","Bleecker Street","W",0,2026],
+["Oct 23","Wildwood","Fathom","W",0,2026],
+["Oct 23","Untitled A24 Horror Film","A24","W",0,2026],
+["Oct 23","Untitled Amazon MGM Film","Amazon MGM","W",0,2026],
+["Oct 23","Fatherland","MUBI","L",0,2026],
+["Oct 23","Possible Love","Netflix","L",0,2026],
+["Oct 23","Wicker","Black Bear","L",0,2026],
+["Oct 30","Christmas at the Kringles","Briarcliff","W",0,2026],
+["Oct 30","Sight & Sound Presents: JOSHUA Live!","Roadside Attractions","W",0,2026],
+["Oct 30","Stiletto","Iconic Releasing","W",0,2026],
+["Oct 30","The Mongoose","Samuel Goldwyn","L",0,2026],
+["Oct 30","Queen at Sea","Greenwich","L",0,2026],
+
+["Nov 1","V for Vendetta","Fathom","R",0,2006],
+["Nov 6","Dr. Seuss' The Cat in the Hat","Warner Bros.","W",1,2026],
+["Nov 6","Godzilla Minus Zero","GKIDS","W",0,2026],
+["Nov 6","Archangel","Sony","W",0,2026],
+["Nov 6","Drummer Boy","Angel Studios","W",0,2026],
+["Nov 6","Jimmy","Fathom","W",0,2026],
+["Nov 6","Ramayana Part 1","—","W",0,2026],
+["Nov 6","Club Kid","A24","L",0,2026],
+["Nov 6","Soul Patrol","Kino Lorber","L",0,2026],
+["Nov 6","Wild Horse Nine","Searchlight","L",0,2026],
+["Nov 7","Rocky","Fathom","R",0,1976],
+["Nov 13","Ebenezer: A Christmas Carol","Paramount","W",0,2026],
+["Nov 13","How to Rob a Bank","Amazon MGM","W",0,2026],
+["Nov 13","The Angry Birds Movie","Iconic Releasing","R",0,2016],
+["Nov 13","I Play Rocky","Amazon MGM","L",0,2026],
+["Nov 13","Paper Tiger","Neon","L",0,2026],
+["Nov 13","Plucked","Dark Passage Films","L",0,2026],
+["Nov 20","The Hunger Games: Sunrise on the Reaping","Lionsgate","W",1,2026],
+["Nov 22","A Beautiful Mind","Fathom","R",0,2001],
+["Nov 25","Focker-in-Law","Universal","W",0,2026],
+["Nov 25","Hexed","Walt Disney","W",0,2026],
+["Nov 25","The Adventures of Cliff Booth","Netflix","L",0,2026],
+["Nov 26","Hershey","Angel Studios","W",0,2026],
+["Nov 30","Elsinore","Focus Features","W",0,2026]
+];
+
+const LABEL = {W:"WIDE", L:"LIMITED", R:"RE·REL", S:"SCHEDULED"};
+const MON_NUM = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const LIST_YEAR = 2026;      /* the year the built-in schedule covers */
+const WINDOW_MONTHS = 3;
+
+const list = document.getElementById('list');
+const card = document.getElementById('card');
+let apiKey = "";
+const cache = new Map();
+
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const WINDOW_END = new Date(TODAY.getFullYear(), TODAY.getMonth() + WINDOW_MONTHS, TODAY.getDate());
+
+const iso  = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const nice = d => d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const esc  = s => s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+let ITEMS = [];
+
+/* ---- the built-in schedule, turned into dated items ---- */
+function fromList(){
+  return D.map(m=>{
+    const [date,title,dist,type,imax,year] = m;
+    const mon = date.slice(0,3);
+    const dd  = date.split(' ')[1];
+    const tbd = dd === 'TBD';
+    const ts  = new Date(LIST_YEAR, MON_NUM[mon], tbd ? 1 : +dd);
+    return {ts, tbd, title, dist, type, imax, year, src:'list'};
+  });
+}
+
+function inWindow(it){
+  if(it.tbd){
+    const monthEnd = new Date(it.ts.getFullYear(), it.ts.getMonth()+1, 0);
+    return monthEnd >= TODAY && it.ts <= WINDOW_END;
+  }
+  return it.ts >= TODAY && it.ts <= WINDOW_END;
+}
+
+/* ---- live releases in the window, straight from TMDB ---- */
+async function discover(){
+  if(!apiKey) return [];
+  const out = [];
+  for(let page = 1; page <= 5; page++){
+    const u = `https://api.themoviedb.org/3/discover/movie?api_key=${apiKey}&region=US` +
+      `&with_release_type=2|3&release_date.gte=${iso(TODAY)}&release_date.lte=${iso(WINDOW_END)}` +
+      `&sort_by=primary_release_date.asc&page=${page}`;
+    let j;
+    try{
+      const r = await fetch(u);
+      if(!r.ok) break;
+      j = await r.json();
+    }catch(_){ break; }
+    for(const m of (j.results||[])){
+      if(!m.release_date) continue;
+      const [y,mo,d] = m.release_date.split('-').map(Number);
+      out.push({ts:new Date(y,mo-1,d), tbd:false, title:m.title, dist:'',
+                type:'S', imax:0, year:y, src:'tmdb', tmdb:m});
+    }
+    if(page >= (j.total_pages||1)) break;
+  }
+  return out;
+}
+
+async function refresh(){
+  const curated = fromList().filter(inWindow);
+  const seen = new Set(curated.map(x=>norm(x.title)));
+  const extra = [];
+  for(const x of await discover()){
+    const k = norm(x.title);
+    if(seen.has(k)) continue;
+    seen.add(k); extra.push(x);
+  }
+  ITEMS = curated.concat(extra).sort((a,b)=> a.ts - b.ts || a.title.localeCompare(b.title));
+  const r = document.getElementById('range');
+  if(r) r.textContent = `${nice(TODAY)} – ${nice(WINDOW_END)}`;
+  build();
+}
+
+/* ---- render ---- */
+function build(){
+  list.innerHTML = "";
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const f = document.querySelector('.chip[aria-pressed=true]').dataset.f;
+  let shown = 0, lastKey = "";
+
+  ITEMS.forEach((it,i)=>{
+    const {ts,tbd,title,dist,type,imax,year} = it;
+    if(q && !(title.toLowerCase().includes(q) || dist.toLowerCase().includes(q))) return;
+    if(f === "IMAX" && !imax) return;
+    if(f !== "all" && f !== "IMAX" && type !== f) return;
+
+    const key = ts.getFullYear() + '-' + ts.getMonth();
+    if(key !== lastKey){
+      lastKey = key;
+      const h = document.createElement('div');
+      h.className = 'month';
+      h.innerHTML = `<h2>${ts.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h2>` +
+                    `<span>${ts.getMonth()===TODAY.getMonth()&&ts.getFullYear()===TODAY.getFullYear()?'from today':'&nbsp;'}</span>`;
+      list.appendChild(h);
+    }
+
+    const day = tbd ? '—' : ts.getDate();
+    const mon = ts.toLocaleDateString('en-US',{month:'short'}).toUpperCase();
+    const qs  = encodeURIComponent(title);
+    const qy  = encodeURIComponent(title + ' ' + year);
+
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.dataset.idx = i;
+    row.innerHTML =
+      `<div class="poster" data-p="${i}">${esc(title[0])}</div>` +
+      `<div class="date"><b>${day}</b>${mon}</div>` +
+      `<div class="body"><a class="title" data-t="${i}" target="_blank" rel="noopener" ` +
+        `href="https://en.wikipedia.org/w/index.php?search=${qy}+film">${esc(title)}</a>` +
+        `<p class="meta">${esc(dist || 'distributor not listed')}</p>` +
+        `<p class="castline" data-c="${i}"></p>` +
+        `<p class="synopsis" data-s="${i}"></p></div>` +
+      `<div class="right">` +
+        `<div class="tags">${imax?'<span class="tag t-IMAX">IMAX</span>':''}<span class="tag t-${type}">${LABEL[type]}</span></div>` +
+        `<div class="links">` +
+          `<a target="_blank" rel="noopener" href="https://en.wikipedia.org/w/index.php?search=${qy}+film">Wiki</a>` +
+          `<a target="_blank" rel="noopener" href="https://www.imdb.com/find/?q=${qy}&s=tt">IMDb</a>` +
+          `<a target="_blank" rel="noopener" href="https://letterboxd.com/search/films/${qs}/">Boxd</a>` +
+        `</div>` +
+      `</div>`;
+    list.appendChild(row);
+    shown++;
+  });
+
+  if(!shown){
+    list.innerHTML = ITEMS.length
+      ? '<p class="empty">Nothing matches that filter.</p>'
+      : '<p class="empty">The built-in schedule has run out. Add a TMDB key above to keep the window populated.</p>';
+    return;
+  }
+  observeRows();
+}
+
+/* ---- lookups: Wikipedia first (no key), TMDB when a key is supplied ---- */
+async function wiki(i){
+  const it = ITEMS[i]; if(!it) return null;
+  const k = 'w' + norm(it.title) + it.year;
+  if(cache.has(k)) return cache.get(k);
+  const p = (async()=>{
+    const search = encodeURIComponent(`${it.title} ${it.year} film`);
+    const u = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*' +
+      '&generator=search&gsrlimit=1&gsrsearch=' + search +
+      '&prop=pageimages|extracts&exintro=1&explaintext=1&exchars=520' +
+      '&piprop=thumbnail&pithumbsize=500&redirects=1';
+    const r = await fetch(u);
+    const j = await r.json();
+    const pages = j.query && j.query.pages;
+    if(!pages) return null;
+    const pg = Object.values(pages)[0];
+    const a = norm(pg.title), b = norm(it.title);
+    if(!(a.includes(b) || b.includes(a))) return null;
+    return pg;
+  })().catch(()=>null);
+  cache.set(k,p);
+  return p;
+}
+
+async function tmdb(i){
+  const it = ITEMS[i]; if(!it || !apiKey) return null;
+  const k = 't' + norm(it.title) + it.year;
+  if(cache.has(k)) return cache.get(k);
+  const p = (async()=>{
+    let hit = it.tmdb;
+    if(!hit){
+      const r = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${apiKey}&query=${encodeURIComponent(it.title)}&year=${it.year}`);
+      if(!r.ok) return null;
+      const j = await r.json();
+      hit = (j.results||[])[0];
+    }
+    if(!hit) return null;
+    if(hit.cast === undefined){
+      try{
+        const c = await fetch(`https://api.themoviedb.org/3/movie/${hit.id}/credits?api_key=${apiKey}`);
+        const cj = await c.json();
+        hit.cast = (cj.cast||[]).slice(0,4).map(x=>x.name).join(' · ');
+      }catch(_){ hit.cast = ""; }
+    }
+    return hit;
+  })().catch(()=>null);
+  cache.set(k,p);
+  return p;
+}
+
+let running = 0; const queue = [];
+function gate(fn){
+  return new Promise(res=>{
+    const go = async()=>{ running++; try{ res(await fn()); } finally { running--; next(); } };
+    queue.push(go); next();
+  });
+  function next(){ while(running < 4 && queue.length) queue.shift()(); }
+}
+
+function setPoster(i, src, alt){
+  const el = document.querySelector(`.poster[data-p="${i}"]`);
+  if(!el || el.tagName === 'IMG') return;
+  const img = new Image();
+  img.className = 'poster'; img.loading = 'lazy';
+  img.alt = alt; img.src = src; img.dataset.p = i;
+  el.replaceWith(img);
+}
+
+async function hydrate(i){
+  const it = ITEMS[i]; if(!it) return;
+  const syn = document.querySelector(`.synopsis[data-s="${i}"]`);
+  const link = document.querySelector(`a.title[data-t="${i}"]`);
+
+  /* rows that came from the live feed already carry their own artwork and blurb */
+  if(it.tmdb){
+    if(it.tmdb.poster_path) setPoster(i, 'https://image.tmdb.org/t/p/w342' + it.tmdb.poster_path, it.title + ' poster');
+    if(syn && it.tmdb.overview) syn.textContent = it.tmdb.overview;
+    if(link) link.href = 'https://www.themoviedb.org/movie/' + it.tmdb.id;
+  }
+
+  const pg = await gate(()=>wiki(i));
+  if(pg){
+    if(link && it.src === 'list') link.href = 'https://en.wikipedia.org/?curid=' + pg.pageid;
+    if(pg.thumbnail) setPoster(i, pg.thumbnail.source, it.title + ' poster');
+    if(syn && !syn.textContent && pg.extract) syn.textContent = pg.extract;
+  }
+
+  const hit = await gate(()=>tmdb(i));
+  if(hit){
+    if(hit.poster_path) setPoster(i, 'https://image.tmdb.org/t/p/w342' + hit.poster_path, it.title + ' poster');
+    if(syn && !syn.textContent && hit.overview) syn.textContent = hit.overview;
+    if(hit.cast){
+      const el = document.querySelector(`.castline[data-c="${i}"]`);
+      if(el) el.textContent = hit.cast;
+    }
+  }
+
+  if(syn && !syn.textContent){
+    syn.textContent = 'No public write-up yet — try the Boxd or IMDb link.';
+    syn.classList.add('faint');
+  }
+}
+
+function observeRows(){
+  const io = new IntersectionObserver(entries=>{
+    for(const e of entries){
+      if(!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      hydrate(+e.target.dataset.idx);
+    }
+  },{rootMargin:'600px'});
+  document.querySelectorAll('.row').forEach(el=>io.observe(el));
+}
+
+/* ---- hover card ---- */
+let hoverTimer;
+list.addEventListener('mouseover', e=>{
+  const row = e.target.closest('.row');
+  if(!row) return;
+  clearTimeout(hoverTimer);
+  hoverTimer = setTimeout(()=>show(row), 90);
+});
+list.addEventListener('mouseout', e=>{
+  if(!e.target.closest('.row')) return;
+  clearTimeout(hoverTimer);
+  card.classList.remove('on');
+  card.setAttribute('aria-hidden','true');
+});
+list.addEventListener('focusin', e=>{
+  const row = e.target.closest('.row');
+  if(row) show(row);
+});
+
+async function show(row){
+  const i = +row.dataset.idx;
+  const it = ITEMS[i]; if(!it) return;
+  const when = it.tbd
+    ? it.ts.toLocaleDateString('en-US',{month:'long',year:'numeric'}) + ' · day TBD'
+    : nice(it.ts);
+  const foot = `${when}${it.dist?' · '+it.dist:''} · ${LABEL[it.type]}${it.imax?' · IMAX':''}`;
+  card.innerHTML = `<h3>${esc(it.title)}</h3><p class="hint">${foot}</p>`;
+  card.classList.add('on');
+  card.setAttribute('aria-hidden','false');
+  place(row);
+
+  const pg  = await wiki(i);
+  const hit = await tmdb(i);
+  if(!card.classList.contains('on')) return;
+
+  const text = (pg && pg.extract) || (it.tmdb && it.tmdb.overview) || (hit && hit.overview) || '';
+  const cast = hit && hit.cast;
+  card.innerHTML =
+    `<h3>${esc(it.title)}</h3>` +
+    (cast?`<p class="cast">${esc(cast)}</p>`:'') +
+    (text?`<p>${esc(text)}</p>`:`<p class="hint">No public write-up yet.</p>`) +
+    `<p class="hint" style="margin-top:10px">${foot}</p>`;
+  place(row);
+}
+
+function place(row){
+  const r = row.getBoundingClientRect();
+  const w = 320, gap = 18;
+  let left = r.right + gap;
+  if(left + w > innerWidth - 16) left = r.left - w - gap;
+  if(left < 16) left = 16;
+  let top = r.top;
+  requestAnimationFrame(()=>{
+    const h = card.offsetHeight;
+    if(top + h > innerHeight - 16) top = Math.max(16, innerHeight - h - 16);
+    card.style.left = left+'px';
+    card.style.top = top+'px';
+  });
+  card.style.left = left+'px';
+  card.style.top = top+'px';
+}
+
+/* ---- controls ---- */
+document.getElementById('q').addEventListener('input', build);
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+    c.setAttribute('aria-pressed','true');
+    build();
+  });
+});
+const STORE = 'tmdb-key';
+const keyEl = document.getElementById('key');
+const rememberEl = document.getElementById('remember');
+const forgetEl = document.getElementById('forget');
+
+function readKey(){ try{ return localStorage.getItem(STORE) || ''; }catch(_){ return ''; } }
+function writeKey(v){
+  try{ v ? localStorage.setItem(STORE, v) : localStorage.removeItem(STORE); }
+  catch(_){ /* private mode: fall back to this session only */ }
+}
+
+document.getElementById('load').addEventListener('click', ()=>{
+  const v = keyEl.value.trim();
+  if(!v) return;
+  apiKey = v;
+  cache.clear();
+  writeKey(rememberEl.checked ? v : '');
+  forgetEl.hidden = !readKey();
+  refresh();
+});
+
+keyEl.addEventListener('keydown', e=>{
+  if(e.key === 'Enter') document.getElementById('load').click();
+});
+
+forgetEl.addEventListener('click', ()=>{
+  writeKey('');
+  keyEl.value = '';
+  apiKey = '';
+  cache.clear();
+  rememberEl.checked = false;
+  forgetEl.hidden = true;
+  refresh();
+});
+
+/* restore a stored key before the first render */
+const saved = readKey();
+if(saved){
+  keyEl.value = saved;
+  rememberEl.checked = true;
+  forgetEl.hidden = false;
+  apiKey = saved;
+}
+
+refresh();
+</script>
+</body>
+</html>
