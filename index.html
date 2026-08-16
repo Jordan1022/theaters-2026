@@ -486,13 +486,44 @@ function inWindow(it){
   return it.ts >= TODAY && it.ts <= WINDOW_END;
 }
 
-/* ---- live releases in the window, straight from TMDB ---- */
+/* ---- live releases in the window, straight from TMDB ----------------------
+   Discover filters on regional release dates but returns `release_date` as the
+   film's ORIGINAL release date. A 1971 movie re-released this year comes back
+   stamped 1971. So we treat that field as a hint, not a fact: anything landing
+   outside the window gets its real US theatrical date looked up, and anything
+   with no US date in range is dropped rather than displayed wrong.          */
+
+function parseYMD(str){
+  if(!str) return null;
+  const [y,m,d] = String(str).slice(0,10).split('-').map(Number);
+  if(!y || !m || !d) return null;
+  const dt = new Date(y, m-1, d);          /* local parts: no UTC day-shift */
+  return isNaN(dt) ? null : dt;
+}
+
+async function usTheatricalDate(id){
+  try{
+    const r = await fetch(`https://api.themoviedb.org/3/movie/${id}/release_dates?api_key=${apiKey}`);
+    if(!r.ok) return null;
+    const j = await r.json();
+    const us = (j.results||[]).find(x => x.iso_3166_1 === 'US');
+    if(!us) return null;
+    const hits = (us.release_dates||[])
+      .filter(d => d.type === 2 || d.type === 3)      /* limited or theatrical */
+      .map(d => parseYMD(d.release_date))
+      .filter(d => d && d >= TODAY && d <= WINDOW_END)
+      .sort((a,b) => a - b);
+    return hits[0] || null;
+  }catch(_){ return null; }
+}
+
 async function discover(){
   if(!apiKey) return [];
-  const out = [];
+
+  const raw = [];
   for(let page = 1; page <= 5; page++){
     const u = `https://api.themoviedb.org/3/discover/movie?api_key=${apiKey}&region=US` +
-      `&with_release_type=2|3&release_date.gte=${iso(TODAY)}&release_date.lte=${iso(WINDOW_END)}` +
+      `&with_release_type=2%7C3&release_date.gte=${iso(TODAY)}&release_date.lte=${iso(WINDOW_END)}` +
       `&sort_by=primary_release_date.asc&page=${page}`;
     let j;
     try{
@@ -500,13 +531,33 @@ async function discover(){
       if(!r.ok) break;
       j = await r.json();
     }catch(_){ break; }
-    for(const m of (j.results||[])){
-      if(!m.release_date) continue;
-      const [y,mo,d] = m.release_date.split('-').map(Number);
-      out.push({ts:new Date(y,mo-1,d), tbd:false, title:m.title, dist:'',
-                type:'S', imax:0, year:y, src:'tmdb', tmdb:m});
-    }
+    for(const m of (j.results||[])) raw.push(m);
     if(page >= (j.total_pages||1)) break;
+  }
+
+  const out = [];
+  let repairs = 0;
+  for(const m of raw){
+    const primary = parseYMD(m.release_date);
+    let ts = primary;
+
+    if(!ts || ts < TODAY || ts > WINDOW_END){
+      if(repairs >= 40) continue;                 /* keep the call count sane */
+      repairs++;
+      ts = await gate(()=>usTheatricalDate(m.id));
+      if(!ts) continue;                           /* not actually playing here */
+    }
+
+    const origYear = primary ? primary.getFullYear() : ts.getFullYear();
+    const revival  = origYear < ts.getFullYear();
+
+    out.push({
+      ts, tbd:false, title:m.title, dist:'',
+      type: revival ? 'R' : 'S',
+      imax:0,
+      year: origYear,          /* original year: what Wikipedia should match on */
+      src:'tmdb', tmdb:m
+    });
   }
   return out;
 }
